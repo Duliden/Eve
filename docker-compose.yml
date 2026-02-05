@@ -1,0 +1,50 @@
+services:
+  backend:
+    build: .
+    container_name: local_ai_backend
+    volumes:
+      - .:/app
+      - ./models:/app/models
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000" # Bind strictly to localhost
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - ALLOWED_USER_IDS=${ALLOWED_USER_IDS}
+      - PIPER_HOST=piper
+      - PIPER_PORT=10200
+      # - WHISPER_HOST=whisper # Uncomment if using external Whisper
+      # - WHISPER_PORT=10300
+    depends_on:
+      - piper
+    restart: unless-stopped
+    networks:
+      - internal_net
+
+  # Piper TTS Service
+  piper:
+    image: rhasspy/wyoming-piper:1.4.0
+    container_name: local_ai_piper
+    command: --voice en_US-amy-medium
+    volumes:
+      - ./data/piper:/data
+    # Ports NOT published to host, accessible only via internal_net
+    restart: unless-stopped
+    networks:
+      - internal_net
+  # Whisper STT Service (Optional / Example)
+  # Uncomment if you wish to use the external container instead of in-process
+  # whisper:
+  #   image: rhasspy/wyoming-whisper
+  #   container_name: local_ai_whisper
+  #   command: --model base --language en
+  #   volumes:
+  #     - ./data/whisper:/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - internal_net
+
+networks:
+  internal_net:
+    driver: bridge

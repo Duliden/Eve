@@ -1,0 +1,33 @@
+# MacOS metadata
+.DS_Store
+**/.DS_Store
+**/._*
+._*
+
+# Git
+.git
+.gitignore
+
+# Python
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Docker
+docker-compose.yml
+.dockerignore
+Dockerfile
+
+# Environment
+.env.example
+
+# Large Data Directories (Mounted via volumes instead)
+models/
+data/

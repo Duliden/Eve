@@ -1,0 +1,12 @@
+flask
+python-telegram-bot
+llama-cpp-python
+chromadb
+soundfile
+requests
+python-dotenv
+numpy
+
+faster-whisper
+sentence-transformers
+pydub
