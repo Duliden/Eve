@@ -31,3 +31,8 @@ Dockerfile
 # Large Data Directories (Mounted via volumes instead)
 models/
 data/
+
+# Generated audio
+temp/
+response_*.wav
+tts_dump.bin

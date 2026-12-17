@@ -7,3 +7,9 @@ data/
 venv/
 .idea/
 .vscode/
+
+# macOS metadata and generated audio
+._*
+/temp/
+/response_*.wav
+/tts_dump.bin

@@ -1,9 +1,9 @@
 # Eve - Local AI Assistant
 
-Eve is a fully local, privacy-focused AI assistant that runs on your hardware. It integrates a Large Language Model (LLM), Vector Memory (RAG), Speech-to-Text (STT), and Text-to-Speech (TTS) into a cohesive system accessible via a **Web Interface** and **Telegram Bot**.
+Eve is a personal assistant prototype designed to run core AI processing on your hardware. It integrates a Large Language Model (LLM), Vector Memory (RAG), Speech-to-Text (STT), and Text-to-Speech (TTS) into a cohesive system accessible via a **Web Interface** and **Telegram Bot**.
 
 **Key Features:**
-- **Local & Private**: Powered by LLaMA/Mistral (via `llama.cpp`), `faster-whisper`, and `piper-tts`. No data leaves your machine.
+- **Local AI processing**: Uses `llama.cpp`, `faster-whisper`, and Piper. Optional Telegram and email integrations communicate with those external services.
 - **Persistent Memory**: Remembers facts and context using ChromaDB (RAG).
 - **Voice Interaction**: Talk to Eve via the Web UI or Telegram voice notes.
 - **Multimodal UI**: Clean web interface for chatting and voice recording.
@@ -26,8 +26,8 @@ Eve is a fully local, privacy-focused AI assistant that runs on your hardware. I
 
 ### 1. clone the Repository
 ```bash
-git clone https://github.com/yourusername/eve-local-ai.git
-cd eve-local-ai
+git clone https://github.com/Duliden/Eve.git
+cd Eve
 ```
 
 ### 2. Configure Environment
